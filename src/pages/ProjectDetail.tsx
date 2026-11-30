@@ -1,94 +1,216 @@
 import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { useCmsContent } from "../lib/cms";
+import { isSafeUrl } from "../lib/sanitize";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { useMeta } from "../useMeta";
+
 export default function ProjectDetail() {
-    const { slug } = useParams();
-    const { projects } = useCmsContent();
-    const project = projects.find((p) => p.slug === slug);
-    const index = projects.indexOf(project!);
-    useMeta(project
-        ? `${project.name} — Carles Marvin`
-        : "Project tidak ditemukan — Carles Marvin");
-    if (!project) {
-        return (<>
+  const { slug } = useParams();
+  const { projects } = useCmsContent();
+  const index = projects.findIndex((p) => p.slug === slug);
+  const project = index >= 0 ? projects[index] : undefined;
+
+  useMeta(
+    project
+      ? `${project.name} — Carles Marvin`
+      : "Proyek tidak ditemukan — Carles Marvin"
+  );
+
+  if (!project) {
+    return (
+      <>
         <Navbar />
-        <main className="section-space gutter max-w-6xl mx-auto">
-          <h1 className="font-display" style={{ fontSize: "var(--text-h2)" }}>
+        <main id="main-content" className="min-h-[75svh] flex flex-col justify-center gutter max-w-6xl mx-auto pt-24">
+          <p className="label-mono text-muted">404</p>
+          <h1 className="font-display mt-3 text-balance" style={{ fontSize: "var(--text-h2)" }}>
             Project ini nggak ada.
           </h1>
-          <Link to="/#karya" className="link-underline text-accent mt-6 inline-block">
-            ← Lihat semua karya
+          <Link
+            to="/#karya"
+            viewTransition
+            className="inline-flex items-center gap-2 label-mono text-accent mt-6 self-start hover:underline"
+          >
+            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            Lihat semua karya
           </Link>
         </main>
         <Footer />
-      </>);
-    }
-    return (<>
+      </>
+    );
+  }
+
+  const liveUrl = isSafeUrl(project.live) ? project.live : undefined;
+  const repoUrl = isSafeUrl(project.repo) ? project.repo : undefined;
+  const prevProject = index > 0 ? projects[index - 1] : undefined;
+  const nextProject = index < projects.length - 1 ? projects[index + 1] : undefined;
+
+  return (
+    <>
       <Navbar />
-      <main>
-        <article className="pt-32 pb-8">
+      <main id="main-content">
+        <article className="pt-28 pb-16">
           <div className="gutter max-w-6xl mx-auto">
-            <Link to="/#karya" className="label-mono text-muted hover:text-fg transition-colors">
-              ← Kembali
+            <Link
+              to="/#karya"
+              viewTransition
+              className="inline-flex items-center gap-2 label-mono text-muted hover:text-fg transition-colors"
+            >
+              <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+              Kembali ke karya
             </Link>
 
-            <p className="label-mono text-muted mt-10 flex flex-wrap gap-x-2 gap-y-1">
-              {project.number} · {project.year} · {project.category}
-            </p>
-            <h1 className="font-display tracking-tight leading-none mt-4" style={{ fontSize: "var(--text-h2)" }}>
-              {project.name}
-            </h1>
-            {project.summary && (<p className="text-muted max-w-[60ch] mt-6">{project.summary}</p>)}
+            <header className="mt-8 pb-8 border-b border-line">
+              <p className="label-mono text-muted tabular-nums">
+                {project.number} · {project.year} · {project.category}
+              </p>
+              <h1
+                style={{
+                  fontSize: "var(--text-h2)",
+                  viewTransitionName: `project-title-${project.slug}`,
+                }}
+                className="font-display tracking-tight leading-[0.98] mt-3 text-balance"
+              >
+                {project.name}
+              </h1>
+              {project.summary && (
+                <p className="text-muted text-lg max-w-[60ch] mt-4 text-pretty">
+                  {project.summary}
+                </p>
+              )}
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mt-12">
-              <div className="md:col-span-4 space-y-8">
-                {[
-            ["Masalah", project.problem],
-            ["Yang saya kerjakan", project.role],
-            ["Hasil", project.result],
-        ].map(([label, text]) => (<div key={label}>
-                    <p className="label-mono text-accent mb-2">{label}</p>
-                    <p className="text-muted max-w-[45ch]">{text}</p>
-                  </div>))}
-                <div>
-                  <p className="label-mono text-accent mb-2">Stack</p>
-                  <p className="label-mono text-muted">
-                    {project.stack.join(" · ")}
-                  </p>
+              {(liveUrl || repoUrl) && (
+                <div className="flex flex-wrap gap-3 mt-6">
+                  {liveUrl && (
+                    <a
+                      href={liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-fg text-bg label-mono hover:bg-accent transition-colors"
+                    >
+                      Lihat live
+                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                    </a>
+                  )}
+                  {repoUrl && (
+                    <a
+                      href={repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 border border-line text-fg label-mono hover:border-fg transition-colors"
+                    >
+                      Lihat kode
+                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
-                {(project.live || project.repo) && (<div className="flex gap-6">
-                    {project.live && (<a href={project.live} target="_blank" rel="noopener noreferrer" className="link-underline text-fg label-mono">
-                        Lihat live →
-                      </a>)}
-                    {project.repo && (<a href={project.repo} target="_blank" rel="noopener noreferrer" className="link-underline text-fg label-mono">
-                        Lihat kode →
-                      </a>)}
-                  </div>)}
+              )}
+            </header>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10 items-start">
+              <div className="lg:col-span-7">
+                {project.image ? (
+                  <div className="border border-line bg-surface/40 overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={`Tampilan ${project.name}`}
+                      width={1200}
+                      height={900}
+                      fetchPriority="high"
+                      style={{ viewTransitionName: `project-image-${project.slug}` }}
+                      className="w-full aspect-[4/3] object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full aspect-[4/3] border border-line bg-surface/40 flex items-center justify-center p-6">
+                    <span className="label-mono text-muted text-center">
+                      Screenshot menyusul
+                    </span>
+                  </div>
+                )}
               </div>
 
-              <div className="md:col-span-8">
-                {project.image ? (<img src={project.image} alt={`Tampilan ${project.name}`} className="w-full aspect-[4/3] object-cover border border-line"/>) : (<div className="w-full aspect-[4/3] border border-line flex items-center justify-center">
-                    <span className="label-mono text-muted text-center px-4">
-                      
-                      Image Not Found
-                    </span>
-                  </div>)}
+              <div className="lg:col-span-5 space-y-6">
+                {[
+                  ["Masalah", project.problem],
+                  ...(project.solution ? [["Solusi", project.solution]] : []),
+                  ["Yang saya kerjakan", project.role],
+                  ["Hasil", project.result],
+                ].map(([label, text]) => (
+                  <div key={label} className="border border-line bg-surface/35 p-5 space-y-2">
+                    <h2 className="label-mono text-accent">{label}</h2>
+                    <p className="text-muted text-sm sm:text-base text-pretty">{text}</p>
+                  </div>
+                ))}
+
+                <div className="border border-line bg-surface/35 p-5 space-y-3">
+                  <h2 className="label-mono text-accent">Teknologi</h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="label-mono px-2.5 py-1 border border-line text-fg bg-bg/70"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
+
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="mt-14 pt-10 border-t border-line space-y-6">
+                <h2 className="label-mono text-muted">Galeri tampilan</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {project.gallery.filter((u) => isSafeUrl(u)).map((imgUrl, idx) => (
+                    <div key={imgUrl} className="border border-line bg-surface/40 overflow-hidden">
+                      <img
+                        src={imgUrl}
+                        alt={`Galeri ${project.name} ${idx + 1}`}
+                        width={800}
+                        height={600}
+                        loading="lazy"
+                        className="w-full aspect-[4/3] object-cover object-top"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </article>
 
-        <div className="gutter max-w-6xl mx-auto border-t border-line py-10 flex flex-wrap gap-4 justify-between">
-          {index > 0 ? (<Link to={`/karya/${projects[index - 1].slug}`} className="label-mono hover:text-accent transition-colors max-w-[45ch] truncate">
-              ← {projects[index - 1].name}
-            </Link>) : (<span />)}
-          {index < projects.length - 1 && (<Link to={`/karya/${projects[index + 1].slug}`} className="label-mono hover:text-accent transition-colors max-w-[45ch] truncate">
-              {projects[index + 1].name} →
-            </Link>)}
-        </div>
+        <nav
+          aria-label="Navigasi antar proyek"
+          className="gutter max-w-6xl mx-auto border-t border-line py-10 flex flex-wrap gap-4 justify-between items-center"
+        >
+          {prevProject ? (
+            <Link
+              to={`/karya/${prevProject.slug}`}
+              viewTransition
+              className="inline-flex items-center gap-2 label-mono text-muted hover:text-accent transition-colors max-w-[45ch] truncate"
+            >
+              <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+              {prevProject.name}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextProject && (
+            <Link
+              to={`/karya/${nextProject.slug}`}
+              viewTransition
+              className="inline-flex items-center gap-2 label-mono text-muted hover:text-accent transition-colors max-w-[45ch] truncate"
+            >
+              {nextProject.name}
+              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+            </Link>
+          )}
+        </nav>
       </main>
       <Footer />
-    </>);
+    </>
+  );
 }

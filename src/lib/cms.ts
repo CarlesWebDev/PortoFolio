@@ -15,8 +15,10 @@ type CmsProject = {
     repo_url: string | null;
     tech_stack: string[] | null;
     cs_problem: string | null;
+    cs_solution: string | null;
     cs_role: string | null;
     cs_result: string | null;
+    gallery: string[] | null;
     sort_order: number;
     thumbnail?: {
         url: string;
@@ -29,6 +31,9 @@ type CmsAchievement = {
     year: number | null;
     credential_url: string | null;
     sort_order: number;
+    image?: {
+        url: string;
+    } | null;
 };
 type CmsNow = {
     coding: string | null;
@@ -76,9 +81,13 @@ async function rest<T>(path: string): Promise<T[]> {
         throw new Error(`Supabase REST ${res.status}`);
     return res.json();
 }
-function mergeProjects(cms: CmsProject[]): Project[] {
-    return cms.map((p, i) => {
+function mergeProjects(cms: CmsProject[], mediaMap: Map<string, string>): Project[] {
+    const cmsSlugs = new Set(cms.map((p) => p.slug));
+    const mergedCms = cms.map((p, i) => {
         const local = fallbackProjects.find((f) => f.slug === p.slug);
+        const galleryUrls = (p.gallery ?? [])
+            .map((id) => mediaMap.get(id))
+            .filter((u): u is string => Boolean(u));
         return {
             slug: p.slug,
             summary: p.summary ?? undefined,
@@ -87,14 +96,23 @@ function mergeProjects(cms: CmsProject[]): Project[] {
             year: p.year?.toString() ?? local?.year ?? "",
             category: p.category ?? local?.category ?? "",
             problem: p.cs_problem ?? local?.problem ?? "",
+            solution: p.cs_solution ?? local?.solution,
             role: p.cs_role ?? local?.role ?? "",
             result: p.cs_result ?? local?.result ?? "",
             stack: p.tech_stack ?? local?.stack ?? [],
-            image: local?.image ?? p.thumbnail?.url ?? undefined,
+            image: p.thumbnail?.url ?? local?.image ?? undefined,
+            gallery: galleryUrls.length ? galleryUrls : local?.gallery,
             repo: p.repo_url ?? local?.repo,
             live: p.live_url ?? local?.live,
         };
     });
+    const localOnly = fallbackProjects
+        .filter((f) => !cmsSlugs.has(f.slug))
+        .map((f, idx) => ({
+            ...f,
+            number: (mergedCms.length + idx + 1).toString().padStart(2, "0"),
+        }));
+    return [...mergedCms, ...localOnly];
 }
 function mergeCertificates(cms: CmsAchievement[]): Certificate[] {
     return cms.map((c) => {
@@ -105,7 +123,7 @@ function mergeCertificates(cms: CmsAchievement[]): Certificate[] {
             issuer: c.issuer ?? local?.issuer ?? "",
             year: c.year?.toString() ?? local?.year ?? "",
             url: c.credential_url ?? local?.url,
-            image: local?.image ?? "",
+            image: c.image?.url ?? local?.image ?? "",
         };
     });
 }
@@ -171,13 +189,21 @@ export function useCmsContent(): CmsContent {
             try {
                 const [p, a, n, ab, ct, sc, st] = await Promise.all([
                     rest<CmsProject>("projects?status=eq.published&order=sort_order.asc&select=*,thumbnail:media(url)"),
-                    rest<CmsAchievement>("achievements?status=eq.published&order=sort_order.asc"),
+                    rest<CmsAchievement>("achievements?status=eq.published&order=sort_order.asc&select=*,image:media(url)"),
                     rest<CmsNow>("now_status?id=eq.1"),
                     rest<CmsAbout>("about?id=eq.1&select=*,photo:media(url)"),
                     rest<CmsContact>("contact?id=eq.1"),
                     rest<CmsSocial>("social_links?visible=eq.true&order=sort_order.asc"),
                     rest<CmsSettings>("site_settings?id=eq.1&select=*,favicon:media!site_settings_favicon_id_fkey(url),og_image:media!site_settings_og_image_id_fkey(url)"),
                 ]);
+                const galleryIds = Array.from(new Set(p.flatMap((item) => item.gallery ?? []).filter(Boolean)));
+                const mediaMap = new Map<string, string>();
+                if (galleryIds.length > 0) {
+                    const mediaRows = await rest<{ id: string; url: string }>(`media?id=in.(${galleryIds.join(",")})&select=id,url`);
+                    for (const row of mediaRows) {
+                        mediaMap.set(row.id, row.url);
+                    }
+                }
                 if (cancelled)
                     return;
                 const nowRow = n[0];
@@ -185,7 +211,7 @@ export function useCmsContent(): CmsContent {
                 const contactRow = ct[0];
                 const settingsRow = st[0];
                 setContent({
-                    projects: p.length ? mergeProjects(p) : fallbackProjects,
+                    projects: p.length ? mergeProjects(p, mediaMap) : fallbackProjects,
                     certificates: a.length ? mergeCertificates(a) : fallbackCertificates,
                     now: nowRow
                         ? {
@@ -225,7 +251,8 @@ export function useCmsContent(): CmsContent {
                         : null,
                 });
             }
-            catch {
+            catch (err) {
+                console.warn("CMS fallback active:", err);
             }
         })();
         return () => {

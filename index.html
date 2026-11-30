@@ -3,18 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f1ea" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="description"
       content="Bikin website yang rapi, cepat, dan nggak kelihatan kayak template. Portofolio Carles Marvin."
     />
-    <title>Carles Marvin — Web Developer</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Carles Marvin · Web & Mobile Developer" />
+    <meta
+      property="og:description"
+      content="Bikin website dan aplikasi yang rapi, cepat, dan nggak kelihatan kayak template."
+    />
+    <title>Carles Marvin · Web &amp; Mobile Developer</title>
     <script>
-    
       (function () {
         var t = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var isDark = t === "dark" || (!t && prefersDark);
         if (t === "dark") document.documentElement.classList.add("dark");
         if (t === "light") document.documentElement.classList.add("light");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", isDark ? "#0c0c0c" : "#f4f1ea");
       })();
     </script>
   </head>

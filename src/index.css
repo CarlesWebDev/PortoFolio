@@ -2,6 +2,7 @@
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -12,49 +13,50 @@
 }
 
 :root {
-  
+  color-scheme: light;
   --bg: #f4f1ea;
+  --surface: #ece8de;
   --fg: #111111;
-  --muted: #6b675f;
-  --line: #d9d4c7;
-  --accent: #ff4d00;
+  --muted: #5c5850;
+  --line: #d6d0c2;
+  --accent: #e04300;
 
-  
-  --font-display: "Instrument Serif", serif;
-  --font-body: "Geist Sans", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Geist Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
 
-  
-  --text-hero: clamp(3.5rem, 12vw, 11rem);
-  --text-h2: clamp(2rem, 5vw, 4rem);
+  --text-hero: clamp(2.75rem, 7.2vw, 6.25rem);
+  --text-h2: clamp(2rem, 4.5vw, 3.75rem);
   --text-body: 1.0625rem;
   --text-label: 0.75rem;
 
-  
-  --space-section: clamp(5rem, 12vw, 10rem);
-  --space-gutter: clamp(1rem, 3vw, 2rem);
+  --space-section: clamp(4.5rem, 9vw, 8rem);
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
 
-  
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 200ms;
-  --dur-base: 500ms;
+  --dur-base: 450ms;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
+    color-scheme: dark;
     --bg: #0c0c0c;
+    --surface: #151513;
     --fg: #ededed;
-    --muted: #8a867e;
-    --line: #26241f;
+    --muted: #9a968e;
+    --line: #272520;
     --accent: #c6ff3d;
   }
 }
 
 :root.dark {
+  color-scheme: dark;
   --bg: #0c0c0c;
+  --surface: #151513;
   --fg: #ededed;
-  --muted: #8a867e;
-  --line: #26241f;
+  --muted: #9a968e;
+  --line: #272520;
   --accent: #c6ff3d;
 }
 
@@ -63,12 +65,26 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
 }
 
 body {
@@ -76,7 +92,9 @@ body {
   color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--text-body);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -87,6 +105,11 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
 
 .font-display {
@@ -110,13 +133,14 @@ body {
 
 .link-underline {
   position: relative;
+  display: inline-block;
 }
 
 .link-underline::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -3px;
+  bottom: -2px;
   width: 100%;
   height: 1px;
   background: currentColor;
@@ -131,7 +155,7 @@ body {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(0.6em);
+    transform: translateY(0.65rem);
   }
   to {
     opacity: 1;
@@ -141,4 +165,33 @@ body {
 
 .rise {
   animation: rise var(--dur-base) var(--ease-out) both;
+}
+
+/* View Transitions API */
+::view-transition-old(root) {
+  animation: vt-fade-out 180ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in 240ms var(--ease-out) both;
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

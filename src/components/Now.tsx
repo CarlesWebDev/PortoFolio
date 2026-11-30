@@ -1,35 +1,47 @@
 import { useCmsContent } from "../lib/cms";
+import { Reveal } from "./Reveal";
+
 const fallbackItems = [
-    {
-        label: "Lagi Ngoding",
-        text: "Ngoding + Music = Repeat",
-    },
-    {
-        label: "Lagi belajar",
-        text: "Serius + Ngantuk + Bosen = Ngga Kelar-Kelar",
-    },
-    {
-        label: "Lagi dengerin Lagu",
-        text: "Music + Game + Turu = Bangun-bangun Budek ",
-    },
+  {
+    label: "Lagi Ngoding",
+    text: "Merombak tampilan portofolio dan nyiapin struktur CMS-nya.",
+  },
+  {
+    label: "Lagi Belajar",
+    text: "View Transitions API, aksesibilitas web, dan optimasi performa.",
+  },
+  {
+    label: "Lagi Dengerin",
+    text: "Lo-fi instrumental dan soundtrack game sambil ngulik kode.",
+  },
 ];
-const fallbackUpdated = "24 Oktober 2026";
+
+const fallbackUpdated = "November 2026";
+
 export default function Now() {
-    const { now } = useCmsContent();
-    const items = now?.items ?? fallbackItems;
-    const updated = now?.updated ?? fallbackUpdated;
-    return (<section className="border-t border-line">
-      <div className="gutter max-w-6xl mx-auto py-16 grid grid-cols-1 md:grid-cols-12 gap-6">
-        <p className="label-mono text-muted md:col-span-3">Sekarang</p>
-        <div className="md:col-span-8 md:col-start-5 space-y-4">
-          {items.map((i) => (<p key={i.label} className="text-muted max-w-[60ch]">
-              <span className="label-mono text-fg mr-3">{i.label}</span>
-              {i.text}
-            </p>))}
-          <p className="label-mono text-muted pt-2">
-            Terakhir diupdate: {updated}
-          </p>
+  const { now } = useCmsContent();
+  const items = now?.items ?? fallbackItems;
+  const updated = now?.updated ?? fallbackUpdated;
+
+  return (
+    <section className="border-t border-line bg-surface/35">
+      <div className="gutter max-w-6xl mx-auto py-14 md:py-16">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+          <p className="label-mono text-muted">Sekarang (Now)</p>
+          <p className="label-mono text-muted">Terakhir diupdate: {updated}</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {items.map((item, idx) => (
+            <Reveal key={item.label} delay={idx * 0.06}>
+              <div className="h-full border border-line bg-bg/70 p-5 space-y-2">
+                <p className="label-mono text-accent">{item.label}</p>
+                <p className="text-fg/90 text-sm sm:text-base text-pretty">{item.text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
-    </section>);
+    </section>
+  );
 }

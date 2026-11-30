@@ -1,0 +1,132 @@
+{
+ "url": "http://127.0.0.1:4174/",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 4227,
+   "screens": 4.7,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "relative max-w-7xl mx-auto px-6 pt-32 pb-24 min-h-[90vh] fle",
+     "top": 0,
+     "h": 825,
+     "hScreens": 0.92,
+     "offGrid": 825,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "about",
+     "cls": "py-32 border-b border-gray-200 dark:border-white/10",
+     "top": 825,
+     "h": 642,
+     "hScreens": 0.71,
+     "offGrid": 642,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 825
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "experience",
+     "cls": "py-32 border-b border-gray-200 dark:border-white/10",
+     "top": 1467,
+     "h": 491,
+     "hScreens": 0.55,
+     "offGrid": 491,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 1467
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "projects",
+     "cls": "py-16 md:py-24 border-b border-gray-200 dark:border-white/10",
+     "top": 1958,
+     "h": 859,
+     "hScreens": 0.95,
+     "offGrid": 859,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 1958
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "skills",
+     "cls": "py-20 md:py-32 overflow-hidden border-b border-gray-200 dark",
+     "top": 2817,
+     "h": 569,
+     "hScreens": 0.63,
+     "offGrid": 569,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 2817
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "contact",
+     "cls": "py-32 border-b border-gray-200 dark:border-white/10 ",
+     "top": 3386,
+     "h": 539,
+     "hScreens": 0.6,
+     "offGrid": 539,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 3327,
+       "cutTop": 59,
+       "height": 539
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "footer",
+     "id": "",
+     "cls": " pt-16 pb-8 border-t border-gray-200 dark:border-white/10 re",
+     "top": 3925,
+     "h": 302,
+     "hScreens": 0.34,
+     "offGrid": 302,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 3327,
+       "cutTop": 598,
+       "height": 302
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-11-30T02:13:50.796Z"
+}

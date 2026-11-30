@@ -1,134 +1,256 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { motion } from "motion/react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { useCmsContent } from "../lib/cms";
 import type { Project } from "../data/projects";
-import type { Certificate } from "../data/certificates";
-export default function SelectedWork() {
-    const { projects, certificates } = useCmsContent();
-    return (<>
-      <section id="karya" className="section-space border-t border-line">
-        <div className="gutter max-w-6xl mx-auto">
-          <p className="label-mono text-muted mb-6">Karya terpilih</p>
-          <h2 className="font-display tracking-tight leading-none" style={{ fontSize: "var(--text-h2)" }}>
-            Yang pernah saya bikin
-          </h2>
-        </div>
+import { SectionHeader } from "./SectionHeader";
+import { Reveal } from "./Reveal";
 
-        <CursorPreview projects={projects} certificates={certificates}/>
+type FilterKey = "semua" | "web" | "mobile" | "bisnis";
 
-        <div className="gutter max-w-6xl mx-auto mt-12">
-          <ul id="karya-list" className="border-t border-line">
-            {projects.map((p) => (<li key={p.slug} data-slug={p.slug} className="border-b border-line">
-                <Link to={`/karya/${p.slug}`} className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-4 items-baseline gap-2 sm:gap-3 py-5 sm:py-6 md:py-8 transition-colors hover:text-accent focus-visible:text-accent">
-                  <span className="label-mono text-muted group-hover:text-accent">
-                    {p.number}
-                  </span>
-                  <span className="font-display leading-none tracking-tight truncate col-span-2" style={{ fontSize: "clamp(1.75rem, 5vw, 3.5rem)" }}>
-                    {p.name}
-                  </span>
-                  <span className="label-mono text-muted text-right group-hover:text-accent">
-                    <span className="hidden sm:inline">{p.category} · </span>
-                    {p.year}
-                  </span>
-                  <MobileThumb item={p}/>
-                </Link>
-              </li>))}
-          </ul>
-        </div>
-      </section>
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: "semua", label: "Semua" },
+  { key: "web", label: "Web & Produk" },
+  { key: "bisnis", label: "Agensi & Bisnis" },
+  { key: "mobile", label: "Mobile & Tools" },
+];
 
-      <section id="sertifikat" className="section-space border-t border-line mt-24">
-        <div className="gutter max-w-6xl mx-auto">
-          <p className="label-mono text-muted mb-6">Sertifikat & Lisensi</p>
-          <h2 className="font-display tracking-tight leading-none" style={{ fontSize: "var(--text-h2)" }}>
-            Pencapaian saya
-          </h2>
-        </div>
-
-        <div className="gutter max-w-6xl mx-auto mt-12">
-          <ul id="sertifikat-list" className="border-t border-line">
-            {certificates.map((c, i) => (<li key={c.slug} data-slug={c.slug} className="border-b border-line">
-                <a href={c.url || `#sertifikat`} target={c.url ? "_blank" : undefined} rel={c.url ? "noopener noreferrer" : undefined} className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-4 items-baseline gap-2 sm:gap-3 py-5 sm:py-6 md:py-8 transition-colors hover:text-accent focus-visible:text-accent">
-                  <span className="label-mono text-muted group-hover:text-accent">
-                    {(i + 1).toString().padStart(2, "0")}
-                  </span>
-                  <span className="font-display leading-none tracking-tight truncate col-span-2" style={{ fontSize: "clamp(1.75rem, 5vw, 3.5rem)" }}>
-                    {c.name}
-                  </span>
-                  <span className="label-mono text-muted text-right group-hover:text-accent">
-                    <span className="hidden sm:inline">{c.issuer || "Sertifikat"} · </span>
-                    {c.year}
-                  </span>
-                  <MobileThumb item={c}/>
-                </a>
-              </li>))}
-          </ul>
-        </div>
-      </section>
-    </>);
+function matchesFilter(project: Project, filter: FilterKey): boolean {
+  if (filter === "semua") return true;
+  const cat = project.category.toLowerCase();
+  if (filter === "mobile") {
+    return cat.includes("mobile") || cat.includes("tools");
+  }
+  if (filter === "bisnis") {
+    return (
+      cat.includes("agensi") ||
+      cat.includes("corporate") ||
+      cat.includes("business") ||
+      cat.includes("fintech")
+    );
+  }
+  return (
+    cat.includes("web") ||
+    cat.includes("template") ||
+    cat.includes("management")
+  );
 }
-function MobileThumb({ item }: {
-    item: Project | Certificate;
-}) {
-    return (<div className="col-span-full mt-3 md:hidden">
-      {item.image ? (<img src={item.image} alt={`Tampilan ${item.name}`} loading="lazy" className="w-full aspect-[3/2] object-cover border border-line"/>) : (<div className="w-full aspect-[3/2] border border-line flex items-center justify-center">
-          <span className="label-mono text-muted">Screenshot menyusul</span>
-        </div>)}
-    </div>);
-}
-function CursorPreview({ projects, certificates, }: {
-    projects: Project[];
-    certificates: Certificate[];
-}) {
-    const frame = useRef<HTMLDivElement>(null);
-    const imgRef = useRef<HTMLImageElement>(null);
-    const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0 });
-    const [active, setActive] = useState<Project | Certificate | null>(null);
-    useEffect(() => {
-        const fine = window.matchMedia("(pointer: fine)").matches;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!fine || reduced)
-            return;
-        const el = frame.current;
-        if (!el)
-            return;
-        const loop = () => {
-            const p = pos.current;
-            p.x += (p.tx - p.x) * 0.12;
-            p.y += (p.ty - p.y) * 0.12;
-            el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
-            p.raf = requestAnimationFrame(loop);
-        };
-        const onMove = (e: MouseEvent) => {
-            pos.current.tx = e.clientX + 24;
-            pos.current.ty = e.clientY + 24;
-        };
-        window.addEventListener("mousemove", onMove);
-        pos.current.raf = requestAnimationFrame(loop);
-        return () => {
-            window.removeEventListener("mousemove", onMove);
-            cancelAnimationFrame(pos.current.raf);
-        };
-    }, []);
-    useEffect(() => {
-        const onOver = (e: MouseEvent) => {
-            const slug = (e.target as HTMLElement)
-                .closest("[data-slug]")
-                ?.getAttribute("data-slug");
-            const nextProject = slug ? projects.find((p) => p.slug === slug) : null;
-            const nextCert = slug ? certificates.find((c) => c.slug === slug) : null;
-            const next = nextProject ?? nextCert ?? null;
-            setActive(next?.image ? next : null);
-        };
-        document.addEventListener("mouseover", onOver);
-        return () => document.removeEventListener("mouseover", onOver);
-    }, [projects, certificates]);
-    return (<div ref={frame} className="fixed top-0 left-0 z-40 pointer-events-none hidden md:block" aria-hidden="true">
-      <div className="w-[360px] aspect-[4/3] border border-line bg-bg overflow-hidden transition-[opacity,scale] duration-300 origin-center" style={{
-            opacity: active ? 1 : 0,
-            scale: active ? "1" : "0.92",
-        }}>
-        {active?.image && (<img ref={imgRef} src={active.image} alt="" className="w-full h-full object-cover"/>)}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Link
+      to={`/karya/${project.slug}`}
+      viewTransition
+      className="group h-full flex flex-col border border-line bg-surface/40 hover:border-fg transition-colors"
+    >
+      <div className="aspect-[16/10] overflow-hidden border-b border-line bg-bg">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`Tampilan ${project.name}`}
+            width={800}
+            height={500}
+            loading="lazy"
+            style={{ viewTransitionName: `project-image-${project.slug}` }}
+            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-surface">
+            <span className="label-mono text-muted">{project.category}</span>
+          </div>
+        )}
       </div>
-    </div>);
+
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+        <div className="space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="label-mono text-muted tabular-nums">
+              {project.number} · {project.category}
+            </span>
+            <span className="label-mono text-muted tabular-nums">{project.year}</span>
+          </div>
+
+          <h3
+            style={{ viewTransitionName: `project-title-${project.slug}` }}
+            className="font-display text-3xl sm:text-4xl tracking-tight leading-none group-hover:text-accent transition-colors flex items-center justify-between gap-2"
+          >
+            <span className="truncate">{project.name}</span>
+            <ArrowUpRight
+              size={20}
+              weight="bold"
+              aria-hidden="true"
+              className="shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+            />
+          </h3>
+
+          <p className="text-muted text-sm sm:text-base line-clamp-2 text-pretty">
+            {project.result || project.problem}
+          </p>
+        </div>
+
+        <ul className="flex flex-wrap gap-1.5 pt-2 border-t border-line/70">
+          {project.stack.slice(0, 4).map((tech) => (
+            <li
+              key={tech}
+              className="label-mono px-2.5 py-1 border border-line text-muted bg-bg/60"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Link>
+  );
+}
+
+function ProjectRow({ project }: { project: Project }) {
+  return (
+    <li className="border-b border-line">
+      <Link
+        to={`/karya/${project.slug}`}
+        viewTransition
+        className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-12 items-center gap-4 py-5 md:py-6 hover:bg-surface/40 px-2 -mx-2 transition-colors"
+      >
+        <span className="label-mono text-muted tabular-nums md:col-span-1">
+          {project.number}
+        </span>
+
+        <div className="md:col-span-5 min-w-0">
+          <h3
+            style={{ viewTransitionName: `project-title-${project.slug}` }}
+            className="font-display text-2xl sm:text-3xl tracking-tight leading-none truncate group-hover:text-accent transition-colors"
+          >
+            {project.name}
+          </h3>
+          <p className="label-mono text-muted mt-1 md:hidden">
+            {project.category} · {project.year}
+          </p>
+        </div>
+
+        <p className="hidden md:block md:col-span-3 label-mono text-muted truncate">
+          {project.category}
+        </p>
+
+        <div className="hidden md:flex md:col-span-2 items-center justify-end gap-3">
+          {project.image && (
+            <img
+              src={project.image}
+              alt=""
+              width={80}
+              height={50}
+              loading="lazy"
+              style={{ viewTransitionName: `project-image-${project.slug}` }}
+              className="w-16 h-10 object-cover border border-line shrink-0"
+            />
+          )}
+          <span className="label-mono text-muted tabular-nums">{project.year}</span>
+        </div>
+
+        <span className="md:col-span-1 flex justify-end text-muted group-hover:text-accent transition-colors">
+          <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+        </span>
+      </Link>
+    </li>
+  );
+}
+
+export default function SelectedWork() {
+  const { projects } = useCmsContent();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const rawFilter = searchParams.get("kategori") as FilterKey | null;
+  const activeFilter: FilterKey =
+    rawFilter && FILTERS.some((f) => f.key === rawFilter) ? rawFilter : "semua";
+
+  const filtered = projects.filter((p) => matchesFilter(p, activeFilter));
+
+  const handleFilter = (key: FilterKey) => {
+    if (key === "semua") {
+      searchParams.delete("kategori");
+      setSearchParams(searchParams, { replace: true });
+    } else {
+      setSearchParams({ kategori: key }, { replace: true });
+    }
+  };
+
+  // In "semua" view, highlight top 4 projects with images as showcase cards, rest as scannable index
+  const showcaseProjects =
+    activeFilter === "semua" ? filtered.filter((p) => p.image).slice(0, 4) : filtered;
+  const showcaseSlugs = new Set(showcaseProjects.map((p) => p.slug));
+  const archiveProjects =
+    activeFilter === "semua" ? filtered.filter((p) => !showcaseSlugs.has(p.slug)) : [];
+
+  return (
+    <section id="karya" className="section-space border-t border-line">
+      <div className="gutter max-w-6xl mx-auto">
+        <SectionHeader
+          eyebrow="Karya terpilih"
+          title="Yang pernah saya bikin"
+          description="Beberapa proyek web, aplikasi mobile, dan sistem internal yang sudah selesai dikerjakan."
+          action={
+            <div role="tablist" aria-label="Filter kategori karya" className="flex flex-wrap gap-2">
+              {FILTERS.map((f) => {
+                const selected = activeFilter === f.key;
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => handleFilter(f.key)}
+                    className={`relative label-mono px-3.5 py-2 border transition-colors ${
+                      selected
+                        ? "text-bg border-fg"
+                        : "border-line text-muted hover:text-fg hover:border-fg"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="work-filter-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 bg-fg -z-10"
+                      />
+                    )}
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          }
+        />
+
+        {filtered.length === 0 ? (
+          <div className="border border-line p-10 text-center">
+            <p className="text-muted">Belum ada karya untuk kategori ini.</p>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {showcaseProjects.map((project, idx) => (
+                <Reveal key={project.slug} delay={Math.min(idx * 0.06, 0.24)}>
+                  <ProjectCard project={project} />
+                </Reveal>
+              ))}
+            </div>
+
+            {archiveProjects.length > 0 && (
+              <Reveal className="mt-16">
+                <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-line">
+                  <p className="label-mono text-muted">Arsip proyek lainnya</p>
+                  <span className="label-mono text-muted tabular-nums">
+                    {archiveProjects.length} proyek
+                  </span>
+                </div>
+                <ul>
+                  {archiveProjects.map((project) => (
+                    <ProjectRow key={project.slug} project={project} />
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+          </>
+        )}
+      </div>
+    </section>
+  );
 }
