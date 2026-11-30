@@ -196,7 +196,8 @@ export function useCmsContent(): CmsContent {
                     rest<CmsSocial>("social_links?visible=eq.true&order=sort_order.asc"),
                     rest<CmsSettings>("site_settings?id=eq.1&select=*,favicon:media!site_settings_favicon_id_fkey(url),og_image:media!site_settings_og_image_id_fkey(url)"),
                 ]);
-                const galleryIds = Array.from(new Set(p.flatMap((item) => item.gallery ?? []).filter(Boolean)));
+                const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+                const galleryIds = Array.from(new Set(p.flatMap((item) => item.gallery ?? []).filter((id) => UUID_RE.test(id))));
                 const mediaMap = new Map<string, string>();
                 if (galleryIds.length > 0) {
                     const mediaRows = await rest<{ id: string; url: string }>(`media?id=in.(${galleryIds.join(",")})&select=id,url`);
