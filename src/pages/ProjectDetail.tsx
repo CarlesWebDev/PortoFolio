@@ -25,14 +25,14 @@ export default function ProjectDetail() {
         <main id="main-content" className="min-h-[75svh] flex flex-col justify-center gutter max-w-6xl mx-auto pt-24">
           <p className="label-mono text-muted">404</p>
           <h1 className="font-display mt-3 text-balance" style={{ fontSize: "var(--text-h2)" }}>
-            Project ini nggak ada.
+            Project ini nggak ada
           </h1>
           <Link
             to="/#karya"
             viewTransition
             className="inline-flex items-center gap-2 label-mono text-accent mt-6 self-start hover:underline"
           >
-            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            <ArrowLeft size={16} weight="regular" aria-hidden="true" />
             Lihat semua karya
           </Link>
         </main>
@@ -55,9 +55,9 @@ export default function ProjectDetail() {
             <Link
               to="/#karya"
               viewTransition
-              className="inline-flex items-center gap-2 label-mono text-muted hover:text-fg transition-colors"
+              className="inline-flex items-center gap-2 label-mono text-muted hover:text-fg transition-colors duration-150"
             >
-              <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+              <ArrowLeft size={16} weight="regular" aria-hidden="true" />
               Kembali ke karya
             </Link>
 
@@ -87,10 +87,10 @@ export default function ProjectDetail() {
                       href={liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-fg text-bg label-mono hover:bg-accent transition-colors"
+                      className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-fg text-bg label-mono hover:bg-accent active:scale-[0.98] transition-[background-color,transform] duration-150"
                     >
                       Lihat live
-                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                     </a>
                   )}
                   {repoUrl && (
@@ -98,10 +98,10 @@ export default function ProjectDetail() {
                       href={repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 border border-line text-fg label-mono hover:border-fg transition-colors"
+                      className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-line text-fg label-mono hover:border-fg hover:bg-surface/60 active:scale-[0.98] transition-[border-color,background-color,transform] duration-150"
                     >
                       Lihat kode
-                      <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                     </a>
                   )}
                 </div>
@@ -111,7 +111,7 @@ export default function ProjectDetail() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10 items-start">
               <div className="lg:col-span-7">
                 {project.image ? (
-                  <div className="border border-line bg-surface/40 overflow-hidden">
+                  <div className="rounded-2xl border border-line bg-surface/40 p-2 overflow-hidden">
                     <img
                       src={project.image}
                       alt={`Tampilan ${project.name}`}
@@ -119,11 +119,11 @@ export default function ProjectDetail() {
                       height={900}
                       fetchPriority="high"
                       style={{ viewTransitionName: `project-image-${project.slug}` }}
-                      className="w-full aspect-[4/3] object-cover"
+                      className="w-full aspect-[4/3] object-cover rounded-lg"
                     />
                   </div>
                 ) : (
-                  <div className="w-full aspect-[4/3] border border-line bg-surface/40 flex items-center justify-center p-6">
+                  <div className="w-full aspect-[4/3] rounded-2xl border border-line bg-surface/40 flex items-center justify-center p-6">
                     <span className="label-mono text-muted text-center">
                       Screenshot menyusul
                     </span>
@@ -138,19 +138,19 @@ export default function ProjectDetail() {
                   ["Yang saya kerjakan", project.role],
                   ["Hasil", project.result],
                 ].map(([label, text]) => (
-                  <div key={label} className="border border-line bg-surface/35 p-5 space-y-2">
+                  <div key={label} className="rounded-2xl border border-line bg-surface/35 p-6 space-y-2">
                     <h2 className="label-mono text-accent">{label}</h2>
                     <p className="text-muted text-sm sm:text-base text-pretty">{text}</p>
                   </div>
                 ))}
 
-                <div className="border border-line bg-surface/35 p-5 space-y-3">
+                <div className="rounded-2xl border border-line bg-surface/35 p-6 space-y-3">
                   <h2 className="label-mono text-accent">Teknologi</h2>
                   <ul className="flex flex-wrap gap-2">
                     {project.stack.map((tech) => (
                       <li
                         key={tech}
-                        className="label-mono px-2.5 py-1 border border-line text-fg bg-bg/70"
+                        className="label-mono px-2.5 py-1 rounded-md border border-line text-fg bg-bg/70"
                       >
                         {tech}
                       </li>
@@ -165,14 +165,14 @@ export default function ProjectDetail() {
                 <h2 className="label-mono text-muted">Galeri tampilan</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {project.gallery.filter((u) => isSafeUrl(u)).map((imgUrl, idx) => (
-                    <div key={imgUrl} className="border border-line bg-surface/40 overflow-hidden">
+                    <div key={imgUrl} className="rounded-2xl border border-line bg-surface/40 p-2 overflow-hidden">
                       <img
                         src={imgUrl}
                         alt={`Galeri ${project.name} ${idx + 1}`}
                         width={800}
                         height={600}
                         loading="lazy"
-                        className="w-full aspect-[4/3] object-cover object-top"
+                        className="w-full aspect-[4/3] object-cover object-top rounded-lg"
                       />
                     </div>
                   ))}
@@ -190,9 +190,9 @@ export default function ProjectDetail() {
             <Link
               to={`/karya/${prevProject.slug}`}
               viewTransition
-              className="inline-flex items-center gap-2 label-mono text-muted hover:text-accent transition-colors max-w-[45ch] truncate"
+              className="inline-flex items-center gap-2 label-mono text-muted hover:text-accent transition-colors duration-150 max-w-[45ch] truncate"
             >
-              <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+              <ArrowLeft size={16} weight="regular" aria-hidden="true" />
               {prevProject.name}
             </Link>
           ) : (
@@ -202,10 +202,10 @@ export default function ProjectDetail() {
             <Link
               to={`/karya/${nextProject.slug}`}
               viewTransition
-              className="inline-flex items-center gap-2 label-mono text-muted hover:text-accent transition-colors max-w-[45ch] truncate"
+              className="inline-flex items-center gap-2 label-mono text-muted hover:text-accent transition-colors duration-150 max-w-[45ch] truncate"
             >
               {nextProject.name}
-              <ArrowRight size={15} weight="bold" aria-hidden="true" />
+              <ArrowRight size={16} weight="regular" aria-hidden="true" />
             </Link>
           )}
         </nav>

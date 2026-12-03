@@ -39,9 +39,9 @@ export default function Certificates() {
               <Reveal key={cert.slug} delay={Math.min(idx * 0.06, 0.24)}>
                 <Wrapper
                   {...wrapperProps}
-                  className="group h-full flex flex-col border border-line bg-surface/40 hover:border-fg transition-colors"
+                  className="group h-full flex flex-col rounded-2xl border border-line bg-surface/40 p-2 hover:border-fg hover:bg-surface/70 transition-colors duration-150"
                 >
-                <div className="aspect-[4/3] overflow-hidden border-b border-line bg-bg">
+                <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line bg-bg">
                   {cert.image ? (
                     <img
                       src={cert.image}
@@ -49,7 +49,7 @@ export default function Certificates() {
                       width={600}
                       height={450}
                       loading="lazy"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-top"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col justify-between p-6 bg-surface/60">
@@ -62,7 +62,7 @@ export default function Certificates() {
                   )}
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-4 pt-5 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="label-mono text-muted tabular-nums">
@@ -72,15 +72,15 @@ export default function Certificates() {
                         {cert.year}
                       </span>
                     </div>
-                    <h3 className="font-display text-2xl leading-tight tracking-tight text-balance">
+                    <h3 className="font-display text-2xl leading-tight text-balance group-hover:text-accent transition-colors duration-150">
                       {cert.name}
                     </h3>
                   </div>
 
                   {safeUrl && (
-                    <span className="label-mono text-accent inline-flex items-center gap-1 pt-2 border-t border-line/70">
+                    <span className="label-mono text-accent inline-flex items-center gap-1 pt-3 border-t border-line/70">
                       Lihat kredensial
-                      <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                      <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                     </span>
                   )}
                 </div>

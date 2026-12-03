@@ -33,7 +33,8 @@ export default function Hero() {
           <p className="label-mono text-muted">
             {settings?.hero_label || "Carles Marvin · Fullstack Web & Mobile Developer"}
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
             <span className="label-mono text-muted tabular-nums" aria-label={`Waktu Jakarta ${time} WIB`}>
               {time} WIB
             </span>
@@ -41,71 +42,71 @@ export default function Hero() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end my-auto py-4">
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-7 space-y-6">
             <h1
-              className="font-display leading-[0.96] tracking-tight text-balance rise"
+              className="font-display leading-[0.98] tracking-tight text-balance rise"
               style={{ fontSize: "var(--text-hero)", animationDelay: "60ms" }}
             >
               {settings?.hero_greeting ||
-                "Bikin web dan aplikasi yang rapi, cepat, dan enak dipakai."}
+                "Bikin web dan aplikasi yang rapi, cepat, dan enak dipakai"}
             </h1>
 
             <p
-              className="text-muted text-lg md:text-xl max-w-[54ch] text-pretty rise"
+              className="text-muted text-lg md:text-xl max-w-[52ch] text-pretty rise"
               style={{ animationDelay: "140ms" }}
             >
               Mulai dari landing page agensi, tools internal pakai OCR, sampai platform fintech dan aplikasi mobile. Semua dikerjakan langsung dari tampilan sampai backend.
             </p>
 
             <div
-              className="pt-2 flex flex-wrap items-center gap-4 rise"
+              className="pt-2 flex flex-wrap items-center gap-3 rise"
               style={{ animationDelay: "220ms" }}
             >
               <a
                 href="#karya"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-fg text-bg label-mono hover:bg-accent transition-colors"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-fg text-bg label-mono hover:bg-accent active:scale-[0.98] transition-[background-color,transform] duration-150"
               >
                 Lihat karya terpilih
-                <ArrowDownRight size={16} weight="bold" aria-hidden="true" />
+                <ArrowDownRight size={16} weight="regular" aria-hidden="true" />
               </a>
               <a
                 href={ctaHref}
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-line text-fg label-mono hover:border-fg transition-colors"
+                className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-line text-fg label-mono hover:border-fg hover:bg-surface/60 active:scale-[0.98] transition-[border-color,background-color,transform] duration-150"
               >
                 {settings?.hero_cta_text || "Ngobrol yuk"}
-                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+                <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           {featured && (
-            <div className="lg:col-span-4 rise" style={{ animationDelay: "260ms" }}>
+            <div className="lg:col-span-5 rise" style={{ animationDelay: "260ms" }}>
               <Link
                 to={`/karya/${featured.slug}`}
                 viewTransition
-                className="group block border border-line bg-surface/60 p-3 hover:border-fg transition-colors"
+                className="group block rounded-2xl border border-line bg-surface/60 p-2 hover:border-fg hover:bg-surface transition-colors duration-150"
               >
-                <div className="flex items-center justify-between gap-2 pb-2.5">
+                <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-2">
                   <span className="label-mono text-muted">Karya terbaru</span>
                   <span className="label-mono text-accent inline-flex items-center gap-1">
                     {featured.year}
-                    <ArrowUpRight size={14} weight="bold" aria-hidden="true" />
+                    <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                   </span>
                 </div>
                 {featured.image && (
-                  <div className="aspect-[16/10] overflow-hidden border border-line bg-bg">
+                  <div className="aspect-[16/10] overflow-hidden rounded-lg border border-line bg-bg">
                     <img
                       src={featured.image}
                       alt={`Pratinjau ${featured.name}`}
                       width={640}
                       height={400}
                       fetchPriority="high"
-                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
                 )}
-                <div className="pt-3 flex items-baseline justify-between gap-3">
-                  <span className="font-display text-2xl leading-none truncate">
+                <div className="px-2 pt-3 pb-1 flex items-baseline justify-between gap-3">
+                  <span className="font-display text-2xl leading-none truncate group-hover:text-accent transition-colors duration-150">
                     {featured.name}
                   </span>
                   <span className="label-mono text-muted shrink-0">

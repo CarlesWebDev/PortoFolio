@@ -41,9 +41,9 @@ function ProjectCard({ project }: { project: Project }) {
     <Link
       to={`/karya/${project.slug}`}
       viewTransition
-      className="group h-full flex flex-col border border-line bg-surface/40 hover:border-fg transition-colors"
+      className="group h-full flex flex-col rounded-2xl border border-line bg-surface/40 p-2 hover:border-fg hover:bg-surface/70 transition-colors duration-150"
     >
-      <div className="aspect-[16/10] overflow-hidden border-b border-line bg-bg">
+      <div className="aspect-[16/10] overflow-hidden rounded-lg border border-line bg-bg">
         {project.image ? (
           <img
             src={project.image}
@@ -52,7 +52,7 @@ function ProjectCard({ project }: { project: Project }) {
             height={500}
             loading="lazy"
             style={{ viewTransitionName: `project-image-${project.slug}` }}
-            className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            className="w-full h-full object-cover object-top"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-surface">
@@ -61,8 +61,8 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-        <div className="space-y-2.5">
+      <div className="p-4 pt-5 flex-1 flex flex-col justify-between gap-5">
+        <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="label-mono text-muted tabular-nums">
               {project.number} · {project.category}
@@ -72,14 +72,14 @@ function ProjectCard({ project }: { project: Project }) {
 
           <h3
             style={{ viewTransitionName: `project-title-${project.slug}` }}
-            className="font-display text-3xl sm:text-4xl tracking-tight leading-none group-hover:text-accent transition-colors flex items-center justify-between gap-2"
+            className="font-display text-3xl sm:text-4xl tracking-tight leading-none group-hover:text-accent transition-colors duration-150 flex items-center justify-between gap-2"
           >
             <span className="truncate">{project.name}</span>
             <ArrowUpRight
-              size={20}
-              weight="bold"
+              size={16}
+              weight="regular"
               aria-hidden="true"
-              className="shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              className="shrink-0 text-muted group-hover:text-accent transition-colors duration-150"
             />
           </h3>
 
@@ -88,11 +88,11 @@ function ProjectCard({ project }: { project: Project }) {
           </p>
         </div>
 
-        <ul className="flex flex-wrap gap-1.5 pt-2 border-t border-line/70">
+        <ul className="flex flex-wrap gap-2 pt-3 border-t border-line/70">
           {project.stack.slice(0, 4).map((tech) => (
             <li
               key={tech}
-              className="label-mono px-2.5 py-1 border border-line text-muted bg-bg/60"
+              className="label-mono px-2.5 py-1 rounded-md border border-line text-muted bg-bg/60"
             >
               {tech}
             </li>
@@ -109,7 +109,7 @@ function ProjectRow({ project }: { project: Project }) {
       <Link
         to={`/karya/${project.slug}`}
         viewTransition
-        className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-12 items-center gap-4 py-5 md:py-6 hover:bg-surface/40 px-2 -mx-2 transition-colors"
+        className="group grid grid-cols-[auto_1fr_auto] md:grid-cols-12 items-center gap-4 py-4 md:py-5 rounded-lg hover:bg-surface/40 px-2 -mx-2 transition-colors duration-150"
       >
         <span className="label-mono text-muted tabular-nums md:col-span-1">
           {project.number}
@@ -118,7 +118,7 @@ function ProjectRow({ project }: { project: Project }) {
         <div className="md:col-span-5 min-w-0">
           <h3
             style={{ viewTransitionName: `project-title-${project.slug}` }}
-            className="font-display text-2xl sm:text-3xl tracking-tight leading-none truncate group-hover:text-accent transition-colors"
+            className="font-display text-2xl sm:text-3xl leading-none truncate group-hover:text-accent transition-colors duration-150"
           >
             {project.name}
           </h3>
@@ -140,14 +140,14 @@ function ProjectRow({ project }: { project: Project }) {
               height={50}
               loading="lazy"
               style={{ viewTransitionName: `project-image-${project.slug}` }}
-              className="w-16 h-10 object-cover border border-line shrink-0"
+              className="w-16 h-10 object-cover rounded-md border border-line shrink-0"
             />
           )}
           <span className="label-mono text-muted tabular-nums">{project.year}</span>
         </div>
 
-        <span className="md:col-span-1 flex justify-end text-muted group-hover:text-accent transition-colors">
-          <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+        <span className="md:col-span-1 flex justify-end text-muted group-hover:text-accent transition-colors duration-150">
+          <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
         </span>
       </Link>
     </li>
@@ -198,7 +198,7 @@ export default function SelectedWork() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => handleFilter(f.key)}
-                    className={`relative label-mono px-3.5 py-2 border transition-colors ${
+                    className={`relative label-mono h-9 px-4 rounded-lg border transition-colors duration-150 ${
                       selected
                         ? "text-bg border-fg"
                         : "border-line text-muted hover:text-fg hover:border-fg"
@@ -207,8 +207,8 @@ export default function SelectedWork() {
                     {selected && (
                       <motion.span
                         layoutId="work-filter-pill"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                        className="absolute inset-0 bg-fg -z-10"
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0 rounded-[7px] bg-fg -z-10"
                       />
                     )}
                     {f.label}
@@ -220,7 +220,7 @@ export default function SelectedWork() {
         />
 
         {filtered.length === 0 ? (
-          <div className="border border-line p-10 text-center">
+          <div className="rounded-2xl border border-line p-10 text-center">
             <p className="text-muted">Belum ada karya untuk kategori ini.</p>
           </div>
         ) : (

@@ -19,7 +19,7 @@
   --fg: #111111;
   --muted: #5c5850;
   --line: #d6d0c2;
-  --accent: #e04300;
+  --accent: #c93b00;
 
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Geist Sans", system-ui, -apple-system, sans-serif;
@@ -119,8 +119,8 @@ button {
 .label-mono {
   font-family: var(--font-mono);
   font-size: var(--text-label);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 }
 
 .gutter {

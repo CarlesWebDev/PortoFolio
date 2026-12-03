@@ -43,7 +43,7 @@ export default function About() {
           eyebrow="Tentang"
           title={
             about?.headline ||
-            "Saya Carles, developer yang seleranya ngulik di hasil kerjanya."
+            "Saya Carles, developer yang seleranya ngulik di hasil kerjanya"
           }
         />
 
@@ -57,10 +57,10 @@ export default function About() {
                 width={480}
                 height={600}
                 loading="lazy"
-                className="w-full aspect-[4/5] object-cover border border-line"
+                className="w-full aspect-[4/5] object-cover rounded-2xl border border-line"
               />
             ) : (
-              <div className="border border-line bg-surface/50 p-6 space-y-6">
+              <div className="rounded-2xl border border-line bg-surface/50 p-6 space-y-6">
                 <div className="flex items-center justify-between">
                   <span className="label-mono text-muted">Profil</span>
                   <span className="label-mono text-accent">ID · WIB</span>
@@ -128,10 +128,10 @@ export default function About() {
               {EXPERIENCES.map((exp) => (
                 <div
                   key={exp.company}
-                  className="border border-line bg-surface/40 p-5 space-y-2"
+                  className="rounded-2xl border border-line bg-surface/40 p-6 space-y-2"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-display text-2xl tracking-tight leading-none">
+                    <p className="font-display text-2xl leading-none">
                       {exp.role}
                     </p>
                     <span className="label-mono text-muted">{exp.period}</span>

@@ -34,7 +34,7 @@ export default function Now() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {items.map((item, idx) => (
             <Reveal key={item.label} delay={idx * 0.06}>
-              <div className="h-full border border-line bg-bg/70 p-5 space-y-2">
+              <div className="h-full rounded-2xl border border-line bg-bg/70 p-6 space-y-2">
                 <p className="label-mono text-accent">{item.label}</p>
                 <p className="text-fg/90 text-sm sm:text-base text-pretty">{item.text}</p>
               </div>

@@ -42,7 +42,7 @@ export default function Contact() {
           className="font-display tracking-tight leading-[0.98] max-w-[16ch] text-balance"
           style={{ fontSize: "var(--text-h2)" }}
         >
-          {contact?.sectionTitle || "Ada ide? Ceritain aja."}
+          {contact?.sectionTitle || "Ada ide? Ceritain aja"}
         </h2>
 
         <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-6">
@@ -56,16 +56,16 @@ export default function Contact() {
             type="button"
             onClick={copy}
             aria-live="polite"
-            className="inline-flex items-center gap-2 label-mono border border-line px-4 py-2.5 hover:border-fg hover:bg-surface transition-colors"
+            className="inline-flex items-center gap-2 label-mono h-10 rounded-lg border border-line px-4 hover:border-fg hover:bg-surface active:scale-[0.98] transition-[border-color,background-color,transform] duration-150"
           >
             {copied ? (
               <>
-                <Check size={15} weight="bold" aria-hidden="true" />
+                <Check size={16} weight="regular" aria-hidden="true" />
                 Tersalin
               </>
             ) : (
               <>
-                <Copy size={15} weight="bold" aria-hidden="true" />
+                <Copy size={16} weight="regular" aria-hidden="true" />
                 {contact?.copyLabel || "Salin email"}
               </>
             )}
@@ -81,10 +81,10 @@ export default function Contact() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 label-mono text-fg hover:text-accent transition-colors"
+                  className="inline-flex items-center gap-1 label-mono text-fg hover:text-accent transition-colors duration-150"
                 >
                   {s.label}
-                  <ArrowUpRight size={13} weight="bold" aria-hidden="true" />
+                  <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                 </a>
               </li>
             ))}

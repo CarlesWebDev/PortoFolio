@@ -12,10 +12,10 @@ type RevealProps = {
 export function Reveal({ children, delay = 0, className }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.5, delay, ease: EASE }}
+      transition={{ duration: 0.38, delay, ease: EASE }}
       className={className}
     >
       {children}
