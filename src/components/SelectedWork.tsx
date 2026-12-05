@@ -36,14 +36,20 @@ function matchesFilter(project: Project, filter: FilterKey): boolean {
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   return (
     <Link
       to={`/karya/${project.slug}`}
       viewTransition
-      className="group h-full flex flex-col rounded-2xl border border-line bg-surface/40 p-2 hover:border-fg hover:bg-surface/70 transition-colors duration-150"
+      className={`group h-full flex flex-col rounded-2xl border border-line bg-surface/40 p-2 hover:border-fg hover:bg-surface/70 transition-colors duration-150 ${
+        featured ? "md:grid md:grid-cols-12 md:gap-4" : ""
+      }`}
     >
-      <div className="aspect-[16/10] overflow-hidden rounded-lg border border-line bg-bg">
+      <div
+        className={`aspect-[16/10] overflow-hidden rounded-lg border border-line bg-bg ${
+          featured ? "md:col-span-7 md:aspect-[16/10]" : ""
+        }`}
+      >
         {project.image ? (
           <img
             src={project.image}
@@ -61,8 +67,12 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
 
-      <div className="p-4 pt-5 flex-1 flex flex-col justify-between gap-5">
-        <div className="space-y-2">
+      <div
+        className={`p-4 pt-5 flex-1 flex flex-col justify-between gap-5 ${
+          featured ? "md:col-span-5 md:p-5" : ""
+        }`}
+      >
+        <div className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="label-mono text-muted tabular-nums">
               {project.number} · {project.category}
@@ -72,7 +82,9 @@ function ProjectCard({ project }: { project: Project }) {
 
           <h3
             style={{ viewTransitionName: `project-title-${project.slug}` }}
-            className="font-display text-3xl sm:text-4xl tracking-tight leading-none group-hover:text-accent transition-colors duration-150 flex items-center justify-between gap-2"
+            className={`font-display tracking-tight leading-none group-hover:text-accent transition-colors duration-150 flex items-center justify-between gap-2 ${
+              featured ? "text-3xl sm:text-4xl lg:text-5xl" : "text-3xl sm:text-4xl"
+            }`}
           >
             <span className="truncate">{project.name}</span>
             <ArrowUpRight
@@ -83,9 +95,19 @@ function ProjectCard({ project }: { project: Project }) {
             />
           </h3>
 
-          <p className="text-muted text-sm sm:text-base line-clamp-2 text-pretty">
-            {project.result || project.problem}
+          <p
+            className={`text-muted text-sm sm:text-base text-pretty ${
+              featured ? "line-clamp-4" : "line-clamp-3"
+            }`}
+          >
+            {project.summary || project.result || project.problem}
           </p>
+
+          {project.role && (
+            <p className="text-xs text-muted/85 line-clamp-2 pt-1 text-pretty">
+              <span className="text-fg/80">Peran:</span> {project.role}
+            </p>
+          )}
         </div>
 
         <ul className="flex flex-wrap gap-2 pt-3 border-t border-line/70">
@@ -115,7 +137,7 @@ function ProjectRow({ project }: { project: Project }) {
           {project.number}
         </span>
 
-        <div className="md:col-span-5 min-w-0">
+        <div className="md:col-span-4 min-w-0">
           <h3
             style={{ viewTransitionName: `project-title-${project.slug}` }}
             className="font-display text-2xl sm:text-3xl leading-none truncate group-hover:text-accent transition-colors duration-150"
@@ -127,8 +149,12 @@ function ProjectRow({ project }: { project: Project }) {
           </p>
         </div>
 
-        <p className="hidden md:block md:col-span-3 label-mono text-muted truncate">
+        <p className="hidden md:block md:col-span-2 label-mono text-muted truncate">
           {project.category}
+        </p>
+
+        <p className="hidden md:block md:col-span-2 label-mono text-muted/80 truncate">
+          {project.stack.slice(0, 2).join(" · ")}
         </p>
 
         <div className="hidden md:flex md:col-span-2 items-center justify-end gap-3">
@@ -226,11 +252,18 @@ export default function SelectedWork() {
         ) : (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {showcaseProjects.map((project, idx) => (
-                <Reveal key={project.slug} delay={Math.min(idx * 0.06, 0.24)}>
-                  <ProjectCard project={project} />
-                </Reveal>
-              ))}
+              {showcaseProjects.map((project, idx) => {
+                const isLead = idx === 0 && showcaseProjects.length > 1;
+                return (
+                  <Reveal
+                    key={project.slug}
+                    delay={Math.min(idx * 0.06, 0.24)}
+                    className={isLead ? "md:col-span-2" : ""}
+                  >
+                    <ProjectCard project={project} featured={isLead} />
+                  </Reveal>
+                );
+              })}
             </div>
 
             {archiveProjects.length > 0 && (

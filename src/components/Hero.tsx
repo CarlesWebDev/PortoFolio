@@ -119,22 +119,22 @@ export default function Hero() {
         </div>
 
         {/* Bottom facts strip */}
-        <dl className="grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-line pt-6 rise" style={{ animationDelay: "300ms" }}>
+        <dl className="grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-line pt-5 rise" style={{ animationDelay: "300ms" }}>
           <div>
             <dt className="label-mono text-muted">Proyek Rilis</dt>
-            <dd className="font-display text-2xl md:text-3xl mt-1 tabular-nums">
+            <dd className="font-display text-xl md:text-2xl mt-1 tabular-nums text-fg/90">
               {projects.length} Karya
             </dd>
           </div>
           <div>
             <dt className="label-mono text-muted">Fokus Utama</dt>
-            <dd className="font-display text-2xl md:text-3xl mt-1">
+            <dd className="font-display text-xl md:text-2xl mt-1 text-fg/90">
               Web, Mobile &amp; Sistem
             </dd>
           </div>
           <div className="col-span-2 sm:col-span-1">
             <dt className="label-mono text-muted">Domisili</dt>
-            <dd className="font-display text-2xl md:text-3xl mt-1">
+            <dd className="font-display text-xl md:text-2xl mt-1 text-fg/90">
               Tangerang Selatan, ID
             </dd>
           </div>
